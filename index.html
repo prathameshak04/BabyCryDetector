@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Baby Cry Detection — AI-powered baby monitor that listens for crying and sends instant alerts to your devices." />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BabyCry Guard — AI Baby Monitor</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👶</text></svg>" />
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👶</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Background animated blobs -->
+    <div class="bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">👶</span>
+        <h1>BabyCry Guard</h1>
+      </div>
+      <p class="subtitle">AI-Powered Baby Monitor</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="main-card">
+      <!-- Status Section -->
+      <section class="status-section">
+        <div id="statusOrb" class="status-orb idle">
+          <div class="orb-ring"></div>
+          <div class="orb-ring ring-2"></div>
+          <div class="orb-ring ring-3"></div>
+          <div class="orb-core">
+            <span id="statusIcon" class="status-icon">🎤</span>
+          </div>
+        </div>
+        <h2 id="statusText" class="status-text">Ready to Monitor</h2>
+        <p id="statusDetail" class="status-detail">Tap the button below to start listening</p>
+      </section>
+
+      <!-- Loading Bar (model loading) -->
+      <div id="loadingSection" class="loading-section hidden">
+        <div class="loading-bar">
+          <div id="loadingProgress" class="loading-progress"></div>
+        </div>
+        <p id="loadingText" class="loading-text">Loading AI model...</p>
+      </div>
+
+      <!-- Notification Permission (required on iOS — must be triggered by user gesture) -->
+      <section class="notif-section">
+        <h3 class="section-title">Notifications</h3>
+        <button id="enableNotifBtn" class="notif-btn">🔔 Enable Notifications</button>
+        <p id="notifStatus" class="notif-status">Tap the button above to allow notifications. Required on iOS.</p>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls-section">
+        <button id="toggleBtn" class="toggle-btn" disabled>
+          <span id="toggleBtnIcon" class="btn-icon">▶</span>
+          <span id="toggleBtnText">Start Monitoring</span>
+        </button>
+      </section>
+
+      <!-- Live Visualizer -->
+      <section id="visualizerSection" class="visualizer-section hidden">
+        <h3 class="section-title">Live Audio</h3>
+        <canvas id="visualizer" class="visualizer-canvas"></canvas>
+      </section>
+
+      <!-- Sensitivity -->
+      <section class="sensitivity-section">
+        <h3 class="section-title">Detection Sensitivity</h3>
+        <div class="slider-container">
+          <span class="slider-label">Low</span>
+          <input type="range" id="sensitivitySlider" class="sensitivity-slider" min="10" max="80" value="30" />
+          <span class="slider-label">High</span>
+        </div>
+        <p class="sensitivity-value">Threshold: <span id="thresholdValue">30</span>%</p>
+      </section>
+
+      <!-- Detection Log -->
+      <section class="log-section">
+        <h3 class="section-title">Detection Log</h3>
+        <div id="logContainer" class="log-container">
+          <div class="log-empty">No detections yet. Start monitoring to begin.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Install as PWA on iPhone for Apple Watch notification mirroring</p>
+    </footer>
+  </div>
+
+  <!-- Alert Sound (generated via Web Audio API in JS) -->
+  <!-- TensorFlow.js + YAMNet -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
